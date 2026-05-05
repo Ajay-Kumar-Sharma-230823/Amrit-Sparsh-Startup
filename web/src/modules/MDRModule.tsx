@@ -579,6 +579,71 @@ const HomePage = ({ onNavigate }: { onNavigate: (id: FeatureId) => void }) => {
             🔴 View Live Dashboard
           </button>
         </div>
+
+        {/* SIH Link Banner */}
+        <motion.a
+          href="https://mdssihas.netlify.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.4, ease: 'easeOut' }}
+          style={{
+            marginTop: 20,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 12,
+            background: tk.isDark
+              ? 'linear-gradient(135deg, rgba(16,185,129,0.12), rgba(8,145,178,0.12))'
+              : 'linear-gradient(135deg, #F0FDF4, #F0FDFF)',
+            border: `1px solid ${tk.green}30`,
+            borderRadius: 16,
+            padding: '18px 28px',
+            textDecoration: 'none',
+            cursor: 'pointer',
+            transition: 'all 0.25s ease',
+            boxShadow: tk.shadowSm,
+          }}
+          onMouseEnter={e => {
+            const el = e.currentTarget as HTMLAnchorElement;
+            el.style.boxShadow = tk.shadowMd;
+            el.style.transform = 'translateY(-2px)';
+            el.style.borderColor = `${tk.green}60`;
+          }}
+          onMouseLeave={e => {
+            const el = e.currentTarget as HTMLAnchorElement;
+            el.style.boxShadow = tk.shadowSm;
+            el.style.transform = 'translateY(0)';
+            el.style.borderColor = `${tk.green}30`;
+          }}
+        >
+          <div style={{
+            width: 40, height: 40, borderRadius: 12,
+            background: `linear-gradient(135deg, ${tk.green}, ${tk.teal})`,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: 20, flexShrink: 0, boxShadow: `0 4px 12px ${tk.green}40`,
+          }}>
+            🏆
+          </div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 15, fontWeight: 800, color: tk.txt, fontFamily: 'Outfit, sans-serif', marginBottom: 2 }}>
+              Visit MDR Version of SIH
+            </div>
+            <div style={{ fontSize: 12, color: tk.txtSec }}>
+              Explore the Smart India Hackathon version of this MDR Surveillance Platform →
+            </div>
+          </div>
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 6,
+            padding: '8px 16px', borderRadius: 10,
+            background: `linear-gradient(135deg, ${tk.green}, ${tk.teal})`,
+            color: 'white', fontSize: 12, fontWeight: 700,
+            whiteSpace: 'nowrap', boxShadow: `0 3px 10px ${tk.green}40`,
+          }}>
+            Open Site <ChevronRight size={13} />
+          </div>
+        </motion.a>
       </div>
     </motion.div>
   );

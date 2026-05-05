@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
 import {
@@ -856,30 +856,217 @@ export default function AboutModule() {
         </div>
       </section>
 
-      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-          6.  RECOGNITION
-      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
-      <section style={{ paddingBottom: 88, position: 'relative', zIndex: 1 }}>
-        <SectionTitle eyebrow="Recognition & Validation" title="Trusted by the Best" />
+      {/* RECOGNITION & VALIDATION */}
+      <section style={{ padding: '60px 0 60px', position: 'relative', zIndex: 1 }}>
+
+        {/* Section Header */}
+        <FadeIn>
+          <div style={{ textAlign: 'center', marginBottom: 56 }}>
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'var(--accent-surface)', border: '1px solid var(--border-color)', borderRadius: 999, padding: '5px 16px', marginBottom: 16 }}>
+              <Sparkles size={12} color="var(--accent-primary)" />
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', color: 'var(--accent-primary)', textTransform: 'uppercase' }}>Recognition &amp; Validation</span>
+            </motion.div>
+            <h2 style={{ fontSize: 42, fontWeight: 900, color: 'var(--text-primary)', letterSpacing: '-0.03em', fontFamily: 'Outfit, sans-serif', lineHeight: 1.1, marginBottom: 12 }}>
+              Trusted by the Best
+            </h2>
+            <p style={{ fontSize: 15, color: 'var(--text-muted)', maxWidth: 560, margin: '0 auto', lineHeight: 1.8 }}>
+              Recognized across IITs, IIITs, IIMs, Government bodies, and national hackathons.
+            </p>
+          </div>
+        </FadeIn>
+
+        {/* CSS for circular logo cards */}
+        <style>{`
+          .reco-grid-v2 {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 28px 32px;
+            justify-items: center;
+          }
+          .reco-circle-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: default;
+          }
+          .reco-circle-img-wrap {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2.5px solid #3B82F6;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(59,130,246,0.10), 0 1px 4px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            flex-shrink: 0;
+          }
+          .reco-circle-card:hover .reco-circle-img-wrap {
+            transform: scale(1.05);
+            box-shadow: 0 12px 32px rgba(59,130,246,0.22), 0 4px 12px rgba(0,0,0,0.10);
+          }
+          .reco-circle-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: none !important;
+            -webkit-filter: none !important;
+          }
+          .reco-circle-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.35;
+            max-width: 110px;
+            letter-spacing: 0.01em;
+          }
+          @media (max-width: 1024px) {
+            .reco-grid-v2 { grid-template-columns: repeat(3, 1fr); gap: 24px 20px; }
+          }
+          @media (max-width: 640px) {
+            .reco-grid-v2 { grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
+            .reco-circle-img-wrap { width: 80px; height: 80px; padding: 10px; }
+            .reco-circle-label { font-size: 9.5px; max-width: 90px; }
+          }
+        `}</style>
+
         <motion.div
-          initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 32, padding: '44px 52px', boxShadow: 'var(--shadow-card)', backdropFilter: 'blur(12px)' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(120px, 1fr))', gap: 20, justifyItems: 'center' }}>
-            {Array.from({ length: 8 }).map((_, index) => (
-              <div
-                key={`logo-slot-${index}`}
-                style={{
-                  width: '100%',
-                  minHeight: 88,
-                  borderRadius: 14,
-                  border: '1px dashed var(--border-color)',
-                  background: 'var(--accent-surface)',
-                  opacity: 0.45,
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-color)',
+            borderRadius: 32,
+            padding: '52px 48px',
+            boxShadow: 'var(--shadow-card)',
+            backdropFilter: 'blur(12px)',
+            position: 'relative',
+            overflow: 'hidden',
+          }}
+        >
+          {/* Subtle background bloom */}
+          <div style={{
+            position: 'absolute', top: -60, left: '40%',
+            width: 360, height: 260, borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(59,130,246,0.06) 0%, transparent 70%)',
+            filter: 'blur(60px)', opacity: 0.8, pointerEvents: 'none',
+          }} />
+
+          <div className="reco-grid-v2" style={{ position: 'relative', zIndex: 1 }}>
+            {[
+              /* ── Row 1: Hackathons & Government Bodies ── */
+              { file: 'SIH.png',       label: 'Smart India\nHackathon' },
+              { file: 'InID.jpg',      label: 'International\nIdeathon' },
+              { file: 'Wipro.png',     label: 'Wipro' },
+              { file: 'APU.png',       label: 'Azim Premji\nUniversity' },
+              { file: 'MOH.svg',       label: 'Ministry of\nHealth' },
+              { file: 'MOA.png',       label: 'Ministry of\nAyush' },
+              /* ── Row 2: State Govts & Premier Institutes ── */
+              { file: 'MP GOVT.png',   label: 'MP Govt\n& RGPV' },
+              { file: 'UPGOvt.png',    label: 'UP Govt' },
+              { file: 'MSME.jpg',      label: 'MSME' },
+              { file: 'RGPV.png',      label: 'RGPV' },
+              { file: 'DAVV.png',      label: 'DAVV\nStartup Expo' },
+              { file: 'II.png',        label: 'IIT Indore' },
+              { file: 'IV.png',        label: 'IIT Varanasi\n(BHU)' },
+              /* ── Row 3: IITs ── */
+              { file: 'IJ.svg',        label: 'IIT Jammu' },
+              { file: 'IB.png',        label: 'IIT\nBhubaneswar' },
+              { file: 'IP.png',        label: 'IIT Patna' },
+              { file: 'IITB.png',      label: 'IIT Bombay' },
+              { file: 'IM.png',        label: 'IIT Madras' },
+              { file: 'IG.png',        label: 'IIT Guwahati' },
+              /* ── Row 4: More IITs & NIT ── */
+              { file: 'IR.jpg',        label: 'IIT Roorkee' },
+              { file: 'IK.png',        label: 'IIT Kharagpur' },
+              { file: 'IITD.png',      label: 'IIT Delhi' },
+              { file: 'IH.png',        label: 'IIT Hyderabad' },
+              { file: 'IITK.png',      label: 'IIT Kanpur' },
+              { file: 'NITK.png',      label: 'NIT Durgapur' },
+              /* ── Row 5: IIITs, IIMs ── */
+              { file: 'IIITD.png',     label: 'IIIT Delhi' },
+              { file: 'IIITS.png',     label: 'IIIT Sonepat' },
+              { file: 'IIMI.png',      label: 'IIM Indore' },
+              { file: 'IIMA.png',      label: 'IIM Bangalore' },
+            ].map((logo, i) => (
+              <motion.div
+                key={logo.file}
+                className="reco-circle-card"
+                initial={{ opacity: 0, y: 24, scale: 0.9 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{
+                  delay: (i % 6) * 0.07 + Math.floor(i / 6) * 0.1,
+                  duration: 0.55,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-              />
+                title={logo.label.replace('\n', ' ')}
+              >
+                <div className="reco-circle-img-wrap">
+                  <img
+                    src={`/reco/${encodeURIComponent(logo.file)}`}
+                    alt={logo.label.replace('\n', ' ')}
+                    loading="lazy"
+                    className="reco-circle-logo"
+                    onError={(e) => {
+                      const t = e.currentTarget;
+                      t.style.display = 'none';
+                      const fb = t.nextElementSibling as HTMLElement;
+                      if (fb) fb.style.display = 'flex';
+                    }}
+                  />
+                  <div style={{
+                    display: 'none', position: 'absolute', inset: 0,
+                    alignItems: 'center', justifyContent: 'center',
+                    fontSize: 9, color: '#888', textAlign: 'center', lineHeight: 1.2,
+                  }}>
+                    {logo.label.replace('\n', ' ')}
+                  </div>
+                </div>
+                <div className="reco-circle-label">
+                  {logo.label.split('\n').map((line, li) => (
+                    <span key={li} style={{ display: 'block' }}>{line}</span>
+                  ))}
+                </div>
+              </motion.div>
             ))}
           </div>
+
+          {/* Bottom credibility strip */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.6 }}
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              gap: 36, marginTop: 48, paddingTop: 28,
+              borderTop: '1px solid var(--border-color)', flexWrap: 'wrap',
+            }}
+          >
+            {[
+              { emoji: '🏆', label: 'National Hackathon Winner' },
+              { emoji: '🏛️', label: 'Government Recognized' },
+              { emoji: '🎓', label: 'IIT · NIT · IIIT · IIM Validated' },
+              { emoji: '🌐', label: 'International Recognition' },
+            ].map(item => (
+              <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                <span style={{ fontSize: 20 }}>{item.emoji}</span>
+                <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.02em' }}>
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </motion.div>
         </motion.div>
       </section>
 
